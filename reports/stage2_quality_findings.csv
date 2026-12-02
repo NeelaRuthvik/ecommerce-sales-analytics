@@ -1,0 +1,11 @@
+Issue,Count,Dataset
+Missing product descriptive attributes,610,Products
+Products missing all physical attributes,2,Products
+Zero product weights,4,Products
+Exact duplicate geolocation rows,261831,Geolocation
+Repeated customer_unique_id values,3345,Customers
+Zero freight records,383,Order Items
+Zero payment value records,9,Payments
+Zero payment installment records,2,Payments
+Orders without payment records,1,Orders
+Payment reconciliation mismatches,389,Orders and Payments

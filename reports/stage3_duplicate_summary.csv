@@ -1,0 +1,10 @@
+Dataset,Exact_Duplicates_Found,Exact_Duplicates_Removed
+customers,0,0
+geolocation,261831,261831
+orders,0,0
+order_items,0,0
+payments,0,0
+reviews,0,0
+products,0,0
+sellers,0,0
+category_translation,0,0

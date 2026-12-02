@@ -1,0 +1,10 @@
+Dataset,Original_Rows,Cleaned_Rows,Rows_Removed,Columns,Missing_Values_After,Exact_Duplicates_After
+customers,99441,99441,0,5,0,0
+geolocation,1000163,738332,261831,5,0,0
+orders,99441,99441,0,8,4908,0
+order_items,112650,112650,0,9,0,0
+payments,103886,103886,0,7,0,0
+reviews,99224,99224,0,7,145932,0
+products,32951,32951,0,9,1842,0
+sellers,3095,3095,0,4,0,0
+category_translation,71,71,0,2,0,0

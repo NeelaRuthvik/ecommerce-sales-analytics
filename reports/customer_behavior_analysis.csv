@@ -1,0 +1,4 @@
+customer_segment,total_customers,total_revenue,average_customer_spend,average_orders_per_customer
+One-time Customer,90557,14555586.29,160.73,1
+Repeat Customer,2754,827145.52,300.34,2.07
+Loyal Customer,47,37041.94,788.13,4.94
