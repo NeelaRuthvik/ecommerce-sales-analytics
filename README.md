@@ -1,8 +1,12 @@
 # E-commerce Sales & Business Performance Analytics
 
-An end-to-end e-commerce analytics case study using the **Brazilian Olist marketplace dataset (2016–2018)**. The project demonstrates data understanding, data quality assessment, cleaning, SQL analysis, and business insight generation using Python, Pandas, and SQLite.
+An end-to-end e-commerce analytics case study using the **Brazilian Olist marketplace dataset (2016–2018)**. This project demonstrates data understanding, data quality assessment, data cleaning, SQL analysis, and business insight generation using Python, Pandas, and SQLite.
 
-> **Dataset note:** This is the public Olist Brazilian e-commerce dataset. It is not Flipkart data. The analysis is designed as a transferable marketplace analytics case study.
+**Live Interactive Dashboard:** [Explore the E-commerce Analytics Dashboard](https://olist-brazil-data-atlas.lovable.app/)
+
+**GitHub Repository:** [E-commerce Sales Analytics](https://github.com/NeelaRuthvik/ecommerce-sales-analytics)
+
+> **Dataset note:** This project uses the public Olist Brazilian e-commerce dataset. It is not Flipkart data. The analysis is designed as a transferable marketplace analytics case study.
 
 ## Project Objectives
 
@@ -12,33 +16,42 @@ An end-to-end e-commerce analytics case study using the **Brazilian Olist market
 - Build a SQLite database for structured analysis.
 - Use SQL to evaluate revenue, sales trends, product categories, sellers, payments, delivery, customer behaviour, geography, reviews, and cancellations.
 - Translate query outputs into practical business recommendations.
+- Present key business metrics and insights through an interactive dashboard.
 
 ## Technology Stack
 
-- **Python:** data loading, profiling, cleaning, and reporting
-- **Pandas / NumPy:** data manipulation
-- **SQLite:** relational data storage and SQL analysis
-- **Jupyter Notebook:** exploratory analysis and documentation
-- **Git / GitHub:** version control and project presentation
-- **Lovable:** planned interactive dashboard interface
+- **Python:** Data loading, profiling, cleaning, and reporting
+- **Pandas / NumPy:** Data manipulation and analysis
+- **SQLite:** Relational data storage and SQL analysis
+- **Jupyter Notebook:** Exploratory analysis and documentation
+- **SQL:** Business analysis and KPI calculations
+- **Lovable:** Interactive dashboard development and publishing
+- **Git / GitHub:** Version control and project presentation
 
 ## Project Structure
 
 ```text
 ecommerce-sales-analytics/
+│
 ├── data/
-│   ├── raw/                 # Original Olist CSV files
-│   └── cleaned/             # Cleaned datasets
+│   └── cleaned/                  # Cleaned datasets
+│
 ├── notebooks/
 │   ├── 01_data_understanding.ipynb
 │   ├── 02_data_quality_assessment.ipynb
-│   └── data cleaning.ipynb
-├── sql/                     # 12 SQLite analysis queries
-├── reports/                 # Quality reports and SQL result CSVs
-├── ecommerce_analytics.db   # SQLite database
+│   ├── Data Cleaning.ipynb
+│   └── sql_analysis.ipynb
+│
+├── sql/                          # 12 SQLite analysis queries
+│
+├── reports/                      # Quality reports and SQL result CSVs
+│
+├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
+
+**Note:** Original raw datasets and the generated SQLite database are excluded from the GitHub repository to avoid uploading large files. Download the original Olist dataset separately and recreate the database by following the project notebooks.
 
 ## Data Preparation
 
@@ -55,6 +68,7 @@ The project works with nine Olist source tables:
 - Product category translation
 
 The cleaning workflow includes:
+
 - Parsing order-related date/time fields.
 - Converting numeric fields to appropriate types.
 - Removing exact duplicate geolocation rows.
@@ -81,7 +95,15 @@ Twelve SQLite-compatible queries were developed:
 11. Order status analysis
 12. Monthly cancellation analysis
 
-The SQL result CSVs are stored in `reports/`.
+The SQL result CSVs are stored in the `reports/` directory.
+
+## Interactive Dashboard
+
+The project includes a published interactive dashboard built using Lovable.
+
+**[Open the Live E-commerce Analytics Dashboard](https://olist-brazil-data-atlas.lovable.app/)**
+
+The dashboard presents key business performance metrics and visual insights from the Olist dataset, helping users explore sales performance, customer behaviour, product categories, payment patterns, delivery performance, and other business indicators.
 
 ## Key Business Findings
 
@@ -99,7 +121,7 @@ The SQL result CSVs are stored in `reports/`.
 | Total item + freight revenue | **R$15,843,553.24** |
 | Average order value | R$160.58 |
 
-Revenue is calculated as item price plus freight from the order-items table. It should not be confused with payment transaction totals.
+Revenue is calculated as item price plus freight from the order-items table. It should not be confused with payment transaction totals or net profit.
 
 ### Sales and product categories
 
@@ -123,6 +145,7 @@ Revenue is calculated as item price plus freight from the order-items table. It 
 ### Delivery
 
 For 96,470 delivered orders with the required delivery dates:
+
 - Average delivery time: **12.56 days**.
 - Average days earlier than estimated: **11.18 days**.
 - Late deliveries: **7,826**.
@@ -133,6 +156,7 @@ Eight delivered orders were not included in this delivery calculation because at
 ### Customer behaviour
 
 The customer segmentation output shows:
+
 - One-time customers: **90,557**
 - Repeat customers: **2,754**
 - Loyal customers: **47**
@@ -158,21 +182,47 @@ Office Furniture had the lowest average review score among the categories in the
 
 ## How to Run
 
-1. Clone or download this repository.
-2. Install dependencies:
+1. Clone the repository:
+
+```bash
+git clone https://github.com/NeelaRuthvik/ecommerce-sales-analytics.git
+cd ecommerce-sales-analytics
+```
+
+2. Create and activate a Python virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Windows CMD:
+
+```cmd
+.venv\Scripts\activate
+```
+
+3. Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-3. Place the original Olist CSV files in `data/raw/`.
-4. Run the notebooks in order:
-   - `01_data_understanding.ipynb`
-   - `02_data_quality_assessment.ipynb`
-   - `data cleaning.ipynb`
-5. Create or open `ecommerce_analytics.db`.
-6. Run the SQL scripts in `sql/` using SQLite or SQLite Lab.
-7. Save query exports in `reports/`.
+4. Download the original Olist Brazilian e-commerce dataset and place its CSV files in `data/raw/`.
+
+5. Run the notebooks in order:
+
+- `01_data_understanding.ipynb`
+- `02_data_quality_assessment.ipynb`
+- `Data Cleaning.ipynb`
+- `sql_analysis.ipynb`
+
+6. Create or open the SQLite database by following the database setup and export steps in the notebooks.
+
+7. Run the SQL scripts in the `sql/` directory using SQLite or an SQLite-compatible tool.
+
+8. Review the generated query results in the `reports/` directory.
+
+**Note:** The published dashboard can be explored directly without running the Python notebooks locally.
 
 ## Limitations
 
@@ -184,12 +234,12 @@ pip install -r requirements.txt
 
 ## Future Improvements
 
-- Build an interactive dashboard in Lovable.
 - Add seller-level and state-level delivery diagnostics.
 - Add cohort retention and repeat-purchase trend analysis.
 - Add automated data validation tests.
-- Publish a hosted dashboard and document the deployment process.
+- Expand the dashboard with additional drill-downs and interactive filters.
+- Improve dashboard performance and documentation.
 
 ## Author
 
-Built as a portfolio project to demonstrate practical skills in data analytics, Python, SQL, data cleaning, exploratory analysis, and business storytelling.
+Built as a portfolio project to demonstrate practical skills in data analytics, Python, SQL, data cleaning, exploratory analysis, business analysis, and dashboard development.
